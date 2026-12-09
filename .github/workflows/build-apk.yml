@@ -41,7 +41,8 @@ jobs:
               text = text.replace("    <application", permission + "    <application", 1)
           manifest.write_text(text)
           PY
-
+      - name: Get dependencies
+        run: flutter pub get
       - name: Build release APK
         run: flutter build apk --release
 
